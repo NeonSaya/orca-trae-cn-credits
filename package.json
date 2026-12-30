@@ -1,0 +1,15 @@
+{
+  "name": "orca-trae-cn-credits",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "types": "tsc --noEmit",
+    "test": "orca plugin test . --json",
+    "check": "orca plugin check . --json"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3"
+  }
+}

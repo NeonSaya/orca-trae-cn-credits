@@ -1,0 +1,10 @@
+node_modules/
+.orca/
+.taste-skill/
+dist/
+.env
+.env.*
+*.log
+*.zip
+.DS_Store
+Thumbs.db

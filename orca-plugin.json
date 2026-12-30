@@ -1,0 +1,99 @@
+{
+  "manifestVersion": 2,
+  "id": "trae-cn-credits",
+  "name": "TRAE CN 积分",
+  "version": "1.0.0",
+  "description": "Windows 社区插件。底栏查看 TRAE CN 个人积分，面板显示会员额度、奖励到期时间和近期消耗。可选浏览器授权和每日自动签到。非 TRAE 官方产品。",
+  "engines": {
+    "orca": ">=1.4.300"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "trae-cn-credits",
+        "title": "TRAE CN 积分",
+        "icon": {
+          "mode": "fill",
+          "viewBox": "0 0 24 24",
+          "path": "M24 20.541H3.428v-3.426H0V3.4h24V20.54zM3.428 17.115h17.144V6.827H3.428v10.288zm8.573-5.196l-2.425 2.424-2.424-2.424 2.424-2.424 2.425 2.424zm6.857-.001l-2.424 2.423-2.425-2.423 2.425-2.425 2.424 2.425z"
+        },
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "commands": [
+      {
+        "id": "traeCredits.open",
+        "title": "TRAE CN 积分 · 打开面板"
+      },
+      {
+        "id": "traeCredits.refresh",
+        "title": "TRAE CN 积分 · 刷新余额"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "credits",
+        "text": "…",
+        "alignment": "left",
+        "tooltip": "TRAE CN · 正在更新积分",
+        "command": "traeCredits.open",
+        "icon": "bot"
+      }
+    ],
+    "settings": [
+      {
+        "key": "refreshMinutes",
+        "title": "自动刷新间隔（分钟）",
+        "type": "integer",
+        "description": "默认每 10 分钟刷新。设为 0 后仅启动、手动操作和启用自动签到时的必要查询会刷新余额。",
+        "default": 10,
+        "minimum": 0,
+        "maximum": 1440
+      },
+      {
+        "key": "lowBalance",
+        "title": "余额提醒阈值（积分）",
+        "description": "低于此值显示黄色，低于一半显示红色。设为 0 关闭。",
+        "type": "number",
+        "default": 100,
+        "minimum": 0,
+        "maximum": 100000000
+      },
+      {
+        "type": "boolean",
+        "default": false,
+        "title": "自动签到",
+        "description": "默认关闭。在面板授权后开启，仅 Orca 运行时生效。",
+        "key": "autoCheckin"
+      },
+      {
+        "title": "每日签到时间（北京时间）",
+        "maximum": 23,
+        "default": 8,
+        "type": "integer",
+        "description": "从所选整点开始，当天迟开 Orca 时补签。",
+        "minimum": 0,
+        "key": "checkinHour"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "settings:own"
+    },
+    {
+      "kind": "secrets:own"
+    }
+  ],
+  "icon": "assets/trae-cn.png",
+  "license": "MIT",
+  "repository": "https://github.com/NeonSaya/orca-trae-cn-credits",
+  "cover": {
+    "alt": "TRAE CN 积分功能示意，包含示例余额、会员和奖励额度及签到状态",
+    "path": "assets/cover.png"
+  }
+}
